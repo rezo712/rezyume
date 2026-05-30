@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezyume | Mobilograf & SMM</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --dark: #0E0E0E;
+    --dark2: #181818;
+    --dark3: #222222;
+    --white: #F5F0E8;
+    --gray: #999;
+  }
+
+  body {
+    background: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .card {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--dark2);
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.08);
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 50%, #0f0f0f 100%);
+    padding: 48px 48px 36px;
+    position: relative;
+    border-bottom: 1px solid #2a2a2a;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .name span {
+    color: var(--gold);
+  }
+
+  .title {
+    font-size: 16px;
+    font-weight: 400;
+    color: #aaa;
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #bbb;
+  }
+
+  .meta-item .icon {
+    width: 28px; height: 28px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* BODY */
+  .body {
+    padding: 36px 48px;
+    display: grid;
+    gap: 32px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.3), transparent);
+  }
+
+  /* XIZMATLAR */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .service-card {
+    background: var(--dark3);
+    border: 1px solid #2e2e2e;
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(201,168,76,0.35);
+  }
+
+  .service-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .service-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .service-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* TAJRIBA */
+  .exp-block {
+    background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .exp-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .exp-text .big {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .exp-text .small {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* TEAM */
+  .team-box {
+    background: var(--dark3);
+    border: 1px solid #2e2e2e;
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .team-avatar {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--gold), #8B6914);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .team-info .role {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .team-info .desc {
+    font-size: 12.5px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, rgba(201,168,76,0.03) 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 16px;
+    padding: 28px 32px;
+    text-align: center;
+  }
+
+  .cta-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .cta-text span {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.08);
+  }
+
+  /* FOOTER */
+  .footer {
+    background: #111;
+    border-top: 1px solid #222;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: #555;
+  }
+
+  .footer-loc {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  @media (max-width: 600px) {
+    .header, .body, .footer, .copy-section { padding-left: 24px; padding-right: 24px; }
+    .name { font-size: 32px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .exp-num { font-size: 40px; }
+    .footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">📍 Andijon viloyati · Faol</div>
+    <div class="name">Mobilograf &amp; <span>SMM</span><br>Mutaxassislar</div>
+    <div class="title">Professional foto/video va ijtimoiy tarmoqlar menejerligi</div>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="icon">📸</div>
+        Mobilografiya
+      </div>
+      <div class="meta-item">
+        <div class="icon">📱</div>
+        SMM Menejment
+      </div>
+      <div class="meta-item">
+        <div class="icon">👥</div>
+        2 kishi jamoa
+      </div>
+      <div class="meta-item">
+        <div class="icon">⭐</div>
+        2 yil tajriba
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- TAJRIBA -->
+    <div>
+      <div class="section-title">Tajriba</div>
+      <div class="exp-block">
+        <div class="exp-num">2+</div>
+        <div class="exp-text">
+          <div class="big">Yil professional tajriba</div>
+          <div class="small">Mobilografiya va SMM sohasida faoliyat yuritib, Andijon viloyatidagi turli bizneslar bilan ishlash tajribasiga egamiz. Har bir loyihaga individual yondashuv bilan professional natija kafolatlaymiz.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- XIZMATLAR -->
+    <div>
+      <div class="section-title">Xizmatlar</div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🎥</div>
+          <div class="service-name">Videoga olish</div>
+          <div class="service-desc">Telefon orqali professional video — Reels, YouTube Shorts, reklama rolikları</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📷</div>
+          <div class="service-name">Foto suratga olish</div>
+          <div class="service-desc">Mahsulot, biznes, tadbirlar uchun sifatli foto kontentlar</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✂️</div>
+          <div class="service-name">Montaj & dizayn</div>
+          <div class="service-desc">Video montaj, Reels tayyorlash, stories va post dizayni</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <div class="service-name">SMM strategiya</div>
+          <div class="service-desc">Instagram, Telegram sahifalarini yuritish, kontent reja va targetting</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📝</div>
+          <div class="service-name">Kontent yaratish</div>
+          <div class="service-desc">Post yozish, caption, hashtag tanlash, brend ovozi shakllantirish</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📈</div>
+          <div class="service-name">Hisobot & tahlil</div>
+          <div class="service-desc">Oylik statistika, auditoriya tahlili, o'sish strategiyasi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAMOA -->
+    <div>
+      <div class="section-title">Bizning jamoa</div>
+      <div style="display:grid; gap:12px;">
+        <div class="team-box">
+          <div class="team-avatar">📸</div>
+          <div class="team-info">
+            <div class="role">Mobilograf</div>
+            <div class="desc">Foto va video suratga olish, montaj va post-ishlov berish bo'yicha mutaxassis. Mahsulot va biznes kontentlarini telefon orqali professional darajada tayyorlaydi.</div>
+          </div>
+        </div>
+        <div class="team-box">
+          <div class="team-avatar">📱</div>
+          <div class="team-info">
+            <div class="role">SMM Menejer</div>
+            <div class="desc">Ijtimoiy tarmoqlarda sahifalarni boshqarish, kontent rejalashtirish, auditoriya jalb qilish va brend rivojlantirish bo'yicha mutaxassis.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <div class="cta-text">
+        Biznesingizni <span>ijtimoiy tarmoqlarda</span> rivojlantirmoqchimisiz?<br>
+        Biz Andijon viloyatida xizmat ko'rsatamiz 🚀
+      </div>
+      <div style="margin: 20px 0 24px;">
+        <div style="font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#999; margin-bottom:6px;">Oylik narx</div>
+        <div style="font-family:'Playfair Display',serif; font-size:52px; font-weight:900; color:#C9A84C; line-height:1;">$650</div>
+        <div style="font-size:13px; color:#888; margin-top:6px;">to'liq paket · oylik abonement</div>
+      </div>
+      <div class="cta-buttons">
+        <a class="btn btn-primary" href="https://t.me/rezo_xm" target="_blank">💬 Bog'lanish</a>
+        <a class="btn btn-secondary" href="https://t.me/rezo_xm" target="_blank">🎁 1-oyda chegirma bor!</a>
+        <a class="btn btn-secondary" href="tel:+998704858558">📞 +998 (70) 485 85-58</a>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-note">Professional Mobilograf & SMM Xizmatlari</div>
+    <div class="footer-loc">📍 Andijon viloyati, O'zbekiston</div>
+  </div>
+
+</div>
+
+
+
+</body>
+</html>
